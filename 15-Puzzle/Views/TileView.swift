@@ -10,6 +10,9 @@ struct TileView: View {
     var dimension: Int = 4
     var isHexMode: Bool = false
     var primaryColor: Color = .mint
+    var isCorrectPosition: Bool = false
+    
+    @Environment(\.self) private var environment
     
     private var isBlank: Bool {
         number == dimension * dimension
@@ -37,18 +40,39 @@ struct TileView: View {
         }
     }
     
+    /// Picks white or black text based on the resolved tile fill luminance so every palette stays legible.
+    private var solvedTextColor: Color {
+        let resolved = primaryColor.resolve(in: environment)
+        let luminance = 0.2126 * Double(resolved.linearRed)
+            + 0.7152 * Double(resolved.linearGreen)
+            + 0.0722 * Double(resolved.linearBlue)
+        return luminance > 0.50 ? .black : .white
+    }
+    
     var body: some View {
         ZStack {
             if !isBlank {
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(Color(.systemBackground))
-                    .shadow(color: .black.opacity(0.15), radius: 4, x: 0, y: 2)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: cornerRadius)
+                            .fill(primaryColor.gradient)
+                            .opacity(isCorrectPosition ? 1 : 0)
+                            .animation(.easeInOut(duration: 0.22), value: isCorrectPosition)
+                    }
+                    .shadow(
+                        color: isCorrectPosition ? primaryColor.opacity(0.28) : .black.opacity(0.15),
+                        radius: 4,
+                        x: 0,
+                        y: 2
+                    )
                 
                 Text(displayText)
                     .font(.system(size: fontSize, weight: .bold, design: .rounded))
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
-                    .foregroundStyle(primaryColor)
+                    .foregroundStyle(isCorrectPosition ? solvedTextColor : primaryColor)
+                    .animation(.easeInOut(duration: 0.22), value: isCorrectPosition)
                     .contentTransition(.opacity)
                     .padding(4)
             } else {
@@ -60,10 +84,52 @@ struct TileView: View {
     }
 }
 
-#Preview {
-    HStack(spacing: 12) {
-        TileView(number: 15, dimension: 4, isHexMode: false, primaryColor: .mint)
-        TileView(number: 15, dimension: 4, isHexMode: true, primaryColor: .purple)
+private struct PaletteComparisonPreview: View {
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 14), count: 2)
+    
+    var body: some View {
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 14) {
+                ForEach(ColorPalette.allPalettes) { palette in
+                    VStack(spacing: 8) {
+                        Text(palette.name)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                        
+                        HStack(spacing: 12) {
+                            TileView(
+                                number: 7,
+                                dimension: 4,
+                                primaryColor: palette.primary,
+                                isCorrectPosition: false
+                            )
+                            TileView(
+                                number: 15,
+                                dimension: 4,
+                                primaryColor: palette.primary,
+                                isCorrectPosition: true
+                            )
+                        }
+                        .padding(12)
+                        .background(
+                            RoundedRectangle(cornerRadius: 18)
+                                .fill(Color(.systemGray6))
+                        )
+                    }
+                }
+            }
+            .padding()
+        }
+        .background(Color(.systemBackground))
     }
-    .padding()
+}
+
+#Preview("Solved Palettes — Light") {
+    PaletteComparisonPreview()
+        .preferredColorScheme(.light)
+}
+
+#Preview("Solved Palettes — Dark") {
+    PaletteComparisonPreview()
+        .preferredColorScheme(.dark)
 }

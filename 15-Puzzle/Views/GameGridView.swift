@@ -47,7 +47,8 @@ struct GameGridView: View {
                     number: number,
                     dimension: viewModel.dimension,
                     isHexMode: viewModel.isHexActiveOnBoard,
-                    primaryColor: viewModel.selectedPalette.primary
+                    primaryColor: viewModel.selectedPalette.primary,
+                    isCorrectPosition: viewModel.isTileInCorrectPosition(number)
                 )
                     .onTapGesture {
                         viewModel.move(number: number)

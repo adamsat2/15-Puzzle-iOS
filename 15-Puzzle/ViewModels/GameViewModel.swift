@@ -76,6 +76,13 @@ class GameViewModel {
         stepCount > 0 && !isGameWon
     }
     
+    func isTileInCorrectPosition(_ number: Int) -> Bool {
+        guard number >= 1, number < totalTiles, number - 1 < board.count else {
+            return false
+        }
+        return board[number - 1] == number
+    }
+    
     // Storing the top record in UserDefaults per level
     var topRecord: Int {
         get {
