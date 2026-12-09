@@ -18,9 +18,7 @@ struct StatBoxView: View {
                 .tracking(1.5)
             
             Text(value)
-                .font(.title2)
-                .fontWeight(.heavy)
-                .fontDesign(.rounded)
+                .font(AppFont.rubik(.bold, size: 22, relativeTo: .title2))
                 .foregroundColor(.primary)
         }
         .frame(minWidth: 80)

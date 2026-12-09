@@ -11,6 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		E55DE3F830C9543600C34598 /* -5-Puzzle-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "-5-Puzzle-Info.plist"; sourceTree = "<group>"; };
 		E5B262CF304D93C8005A42A9 /* 15-Puzzle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "15-Puzzle.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E5B2633D304DB520005A42A9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -42,6 +43,7 @@
 		E5B262C6304D93C8005A42A9 = {
 			isa = PBXGroup;
 			children = (
+				E55DE3F830C9543600C34598 /* -5-Puzzle-Info.plist */,
 				E5B2632C304DB2A8005A42A9 /* screenshots */,
 				E5B262D1304D93C8005A42A9 /* 15-Puzzle */,
 				E5B262D0304D93C8005A42A9 /* Products */,
@@ -272,6 +274,7 @@
 				DEVELOPMENT_TEAM = W7Z5X5Z7JR;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "-5-Puzzle-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -307,6 +310,7 @@
 				DEVELOPMENT_TEAM = W7Z5X5Z7JR;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "-5-Puzzle-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

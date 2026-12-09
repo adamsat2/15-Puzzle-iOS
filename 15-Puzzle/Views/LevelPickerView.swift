@@ -223,7 +223,7 @@ private struct LevelCardView: View {
             }
             
             Text(level.title)
-                .font(.system(size: 15, weight: .heavy, design: .rounded))
+                .font(AppFont.rubik(.extraBold, fixedSize: 15))
                 .foregroundStyle(titleColor)
                 .opacity(isUnlocked ? 1 : 0.6)
         }

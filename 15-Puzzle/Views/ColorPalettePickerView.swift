@@ -125,13 +125,13 @@ private struct PalettePreviewCardView: View {
             VStack(spacing: 6) {
                 VStack(spacing: 1) {
                     Text("YOU WIN!")
-                        .font(.system(size: 9, weight: .heavy, design: .rounded))
+                        .font(AppFont.rubik(.extraBold, fixedSize: 9))
                         .foregroundStyle(palette.winText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                     
                     Text("NEW RECORD!")
-                        .font(.system(size: 8, weight: .bold, design: .rounded))
+                        .font(AppFont.rubik(.bold, fixedSize: 8))
                         .foregroundStyle(palette.recordText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
@@ -144,7 +144,7 @@ private struct PalettePreviewCardView: View {
                         .shadow(color: .black.opacity(0.14), radius: 3, x: 0, y: 1.5)
                     
                     Text("15")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .font(AppFont.rubik(.bold, fixedSize: 17))
                         .foregroundStyle(palette.primary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)

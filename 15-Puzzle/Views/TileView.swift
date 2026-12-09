@@ -68,7 +68,7 @@ struct TileView: View {
                     )
                 
                 Text(displayText)
-                    .font(.system(size: fontSize, weight: .bold, design: .rounded))
+                    .font(AppFont.rubik(.bold, fixedSize: fontSize))
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
                     .foregroundStyle(isCorrectPosition ? solvedTextColor : primaryColor)

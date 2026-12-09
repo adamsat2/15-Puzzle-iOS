@@ -65,10 +65,11 @@ struct MainView: View {
     
     var body: some View {
         ZStack(alignment: .topLeading) {
-            VStack(spacing: 12) {
+            VStack(spacing: 0) {
                 HeaderView(primaryColor: viewModel.selectedPalette.primary)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 16)
+                    .padding(.bottom, 22)
                 
                 // Reserved fixed headroom so "YOU WIN!" and "New Record!" never push the grid
                 ZStack {
@@ -90,6 +91,7 @@ struct MainView: View {
                     }
                 }
                 .frame(height: 44)
+                .padding(.bottom, 18)
                 
                 TabView {
                     HStack(spacing: 20) {
@@ -109,6 +111,7 @@ struct MainView: View {
                 .tabViewStyle(.page(indexDisplayMode: .always))
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
                 .frame(height: 116)
+                .padding(.bottom, 22)
                 
                 // Board console directly connected beneath the stats/timer, with leftover space at bottom
                 VStack(spacing: 14) {

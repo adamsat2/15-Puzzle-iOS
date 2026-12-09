@@ -158,7 +158,7 @@ private struct HexToggleIcon: View {
     
     var body: some View {
         Text("HEX")
-            .font(.system(size: 11, weight: .heavy, design: .rounded))
+            .font(AppFont.rubik(.extraBold, fixedSize: 11))
             .fixedSize()
             .foregroundStyle(foregroundColor)
             .frame(width: 32, height: 22)
