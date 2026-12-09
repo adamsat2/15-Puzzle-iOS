@@ -240,6 +240,14 @@ struct MainView: View {
         .onChange(of: viewModel.selectedLevel) { _, _ in
             dismissHexUnavailableHint()
         }
+        .onChange(of: viewModel.isGameWon) { _, isWon in
+            guard isWon,
+                  activePopover != .levelPicker,
+                  !shouldSuppressDefaultLevelCompleteHighlight else {
+                return
+            }
+            levelPickerHighlightTrigger += 1
+        }
         .onDisappear {
             hexHintDismissTask?.cancel()
         }
@@ -374,6 +382,31 @@ struct MainView: View {
             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                 viewModel.selectLevel(level)
             }
+        }
+    }
+    
+    private var shouldSuppressDefaultLevelCompleteHighlight: Bool {
+        if viewModel.selectedLevel == GameLevel.allCases.last {
+            return true
+        }
+        if postTutorialTips.currentTip != nil {
+            return true
+        }
+        guard viewModel.selectedLevel == .twoByTwo else {
+            return false
+        }
+        return isTipPendingOrAvailable(ReplayTip().status)
+            || isTipPendingOrAvailable(LevelSelectionTip().status)
+    }
+    
+    private func isTipPendingOrAvailable(_ status: Tips.Status) -> Bool {
+        switch status {
+        case .pending, .available:
+            return true
+        case .invalidated:
+            return false
+        @unknown default:
+            return false
         }
     }
 }
